@@ -87,7 +87,11 @@ Objectif : programmer un analyseur lexical et un analyseur syntaxique pour le la
 2025-compilation/src$ make clean
 ```
 
-Il existe un programme qui permet de lancer tous les tests (lancer le compilateur sur tous les programmes de test en L) et évaluer leur resultat, appelé **evaluate.py** (répertoire **test**).
+* Lancer tous les tests (lancer le compilateur sur tous les programmes de test en L) et évaluer leur resultat
+
+```console
+2025-compilation/test$ python3 evaluate.py
+```
 
 ### TP2
 
@@ -105,5 +109,5 @@ Objectif: construire un arbre abstrait correspondant à un programme en langage 
 
 * Tester l'arbre avec SaVM
 ```console
-2025-compilation/src$ java SaVM -sa ../test/input/add1.sa -v 1
+2025-compilation/src$ java -jar ../vm/SaVM.jar -sa ../test/input/add1.sa -v 1
 ```
