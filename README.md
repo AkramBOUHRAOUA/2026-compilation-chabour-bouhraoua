@@ -1,9 +1,9 @@
-# 2025_compilation
+# 2026_compilation
 
 ## Pour commencer
 
-Vous devez créer un “fork” du dépôt, avec le nom suivant : **2025_compilation_X_Y**, où X est le nom du premier membre du binôme et Y le nom du second membre du binôme, par exemple
-_2025_compilation_macron_borne_.
+Vous devez créer un “fork” du dépôt, avec le nom suivant : **2026_compilation_X_Y**, où X est le nom du premier membre du binôme et Y le nom du second membre du binôme, par exemple
+_2026_compilation_macron_borne_.
 
 Votre fork doit être PRIVE et vous devez ajouter comme membre en qualité de Maintainer votre responsable de TP.
 
@@ -12,17 +12,17 @@ Ensuite vous pourrez faire un clone du “nouveau” dépôt créé, où **monId
 
 # Vous demandera votre login/mdp à chaque pull/push
 ```console
-git clone https://etulab.univ-amu.fr/monId/2025_compilation_X_Y.git
+git clone https://etulab.univ-amu.fr/monId/2026_compilation_X_Y.git
 ```
 # Ou alors, si votre clé SSH est bien configurée sur etulab
 ```console
-git clone git@etulab.univ-amu.fr:monID/2025_compilation_X_Y.git
+git clone git@etulab.univ-amu.fr:monID/2026_compilation_X_Y.git
 ```
 
 Pour donner le nom **squelette**, par exemple, au dépôt d’origine afin de garder le lien avec lui, on fait :
 
 ```console
-git remote add squelette https://etulab.univ-amu.fr/nasr/2025_compilation
+git remote add squelette https://etulab.univ-amu.fr/nasr/2026_compilation
 ```
 
 Ensuite, lors des TP suivants, vous pourrez mettre à jour votre dépôt en faisant :
