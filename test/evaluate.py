@@ -148,7 +148,7 @@ def deleteCompilationOutputs() :
 
 ################################################################################
 def compileInputFiles(inputFiles) :
-  evaluation = getNewEvaluationResult(ERR_SYNTAX_CODE)
+  evaluation = getNewEvaluationResult("Compilation sc")
   for inputFile in inputFiles :
     lightFilename = inputFile.split("/")[-1]
     print("Compiling %s..."%inputFile, file=outVerbose, flush=True, end='')
@@ -272,7 +272,7 @@ def evaluatePreNasm(inputFiles) :
       continue
 
 #    command = "java -classpath %s NasmVM -nasm %s > %s"%(findClasspath(), nasmFilename, outFilename)
-    command = "java -jar ../vm/NasmVM.jar -nasm %s > %s"%(nasmFilename, outFilename)
+    command = "java -jar ../vm/NasmVM.jar -prenasm %s > %s"%(nasmFilename, outFilename)
     out = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stderr.read().decode()
     if len(out) != 0 :
       errs.append("ERROR %s for input %s : '%s'"%(inspect.stack()[0][3], filename, out))
@@ -319,7 +319,7 @@ def evaluateExecutable(inputFiles) :
       continue
     out = subprocess.Popen("{}{} > {}{}".format(inputPath,execFilename,inputPath,outFilename), shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stderr.read()
     if not os.path.isfile(inputPath+outFilename) :
-      errs.append("ERROR %s for input %s : '%s'"%(inspect.stack()[0][3], filename, out))
+      errs.append("ERROR %s for input %s : '%s'"%(inspect.stack()[0][3], filename, œout))
       continue
 
   return evaluateDiff(inputFiles, ".exeout", ".out", "out-ref/", "Execution du binaire"), errs
@@ -342,6 +342,7 @@ def printEvaluationResult(destination, evaluationResult, useColor) :
   name = evaluationResult[0]
   correct = evaluationResult[1]["correct"]
   incorrect = evaluationResult[1]["incorrect"]
+  
   notfound = evaluationResult[1]["notfound"]
 
   nbCorrect = len(correct)
