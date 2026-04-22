@@ -149,6 +149,6 @@ Objectif: générer du code pré-assembleur à partir du code trois adresses.
 * Tester le code pre-nasm avec NasmVM
 
 ```console
-2025-compilation/src$ java -jar ../vm/NasmVM.jar -nasm ../test/input/add1.pre-nasm
+2025-compilation/src$ java -jar ../vm/NasmVM.jar -nasm ../test/input/add1.pre-nasm 
 ```
 
