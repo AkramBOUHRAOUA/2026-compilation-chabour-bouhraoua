@@ -1,6 +1,6 @@
 # Compiler for the L language → x86 assembly (NASM)
 
-A compiler for **L**, a small C-like imperative language (integers, booleans, arrays, functions, recursion), written in **Java** with the **SableCC** parser generator. It produces x86 NASM assembly.
+A compiler for **L**, a small imperative language with French keywords (`entier`, `tantque … faire`, `si … alors`, arrays, functions, recursion), written in **Java** with the **SableCC** parser generator. It targets x86 NASM assembly.
 
 > Compilation course project, 3rd year Computer Science degree (Licence 3), Aix-Marseille University.
 > Authors: **Akram Bouhraoua** and **Redha Chabour**. The project skeleton, the test suite and the virtual machines were provided by the teaching team.
@@ -16,10 +16,10 @@ source .l
   └─► [C3A]  three-address code        (src/c3a)
   └─► [NASM] pre-assembly              (src/nasm)
   └─► [FG]   control-flow graph        (src/fg)
-  └─► [IG]   interference graph + register allocation (src/ig)
+  └─► [IG]   interference graph + register allocation (src/ig, in progress)
 ```
 
-Each stage can be checked against reference outputs (`test/*-ref`). Virtual machines in `test/vm` run the intermediate code (SA, C3A, pre-NASM).
+Each stage can be checked against reference outputs (`test/*-ref`). Virtual machines in `vm/` run the intermediate code (SA, C3A, pre-NASM).
 
 ## Build and test
 
