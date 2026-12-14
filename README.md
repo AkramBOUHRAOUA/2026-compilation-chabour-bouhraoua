@@ -1,39 +1,36 @@
-# Compiler for the L language → x86 assembly (NASM)
+# Compiler for the L language
 
-A compiler for **L**, a small imperative language with French keywords (`entier`, `tantque … faire`, `si … alors`, arrays, functions, recursion), written in **Java** with the **SableCC** parser generator. It targets x86 NASM assembly.
+A compiler for L, a small imperative language with French keywords (`entier`, `tantque ... faire`, `si ... alors`, arrays, functions, recursion). It's written in Java with the SableCC parser generator and produces x86 assembly for NASM.
 
-> Compilation course project, 3rd year Computer Science degree (Licence 3), Aix-Marseille University.
-> Authors: **Akram Bouhraoua** and **Redha Chabour**. The project skeleton, the test suite and the virtual machines were provided by the teaching team.
+Redha Chabour and I wrote it for the compilers course in our third year at Aix-Marseille University. The teaching team gave us the project skeleton, the test suite and the virtual machines used to check each stage; the compiler stages themselves are ours.
 
-## Compilation pipeline
+## The stages
+
+A program goes through these steps, each one in its own folder:
 
 ```
 source .l
-  └─► [SC]   concrete syntax tree      (SableCC grammar: src/l.cfg)
-  └─► [SA]   abstract syntax tree      (src/sa)
-  └─► [TS]   symbol tables             (src/ts): scopes, functions, arrays
-  └─► [TYPE] type checking
-  └─► [C3A]  three-address code        (src/c3a)
-  └─► [NASM] pre-assembly              (src/nasm)
-  └─► [FG]   control-flow graph        (src/fg)
-  └─► [IG]   interference graph + register allocation (src/ig, in progress)
+  -> concrete syntax tree    SableCC grammar in src/l.cfg
+  -> abstract syntax tree    src/sa
+  -> symbol tables           src/ts   (scopes, functions, arrays)
+  -> type checking
+  -> three-address code      src/c3a
+  -> pre-assembly            src/nasm
+  -> control-flow graph      src/fg
+  -> interference graph      src/ig   (register allocation, not finished)
 ```
 
-Each stage can be checked against reference outputs (`test/*-ref`). Virtual machines in `vm/` run the intermediate code (SA, C3A, pre-NASM).
+Every stage can be compared with reference outputs in `test/*-ref`, and the virtual machines in `vm/` can run the intermediate code (the AST, the three-address code and the pre-assembly), which made debugging a lot easier.
 
-## Build and test
+## Building and testing
 
-Requires a JDK and Python 3.
+You need a JDK and Python 3.
 
 ```bash
 cd src
-make                           # generates the parser with SableCC, then compiles
+make                                  # generates the parser with SableCC, then compiles
 java Compiler ../test/input/<program>.l
 cd ../test && python3 evaluate.py
 ```
 
-Programs with errors live in `test/input_err_ts` (symbol-table errors) and `test/input_err_type` (type errors). The compiler must reject them with the right error code.
-
-## Skills
-
-Lexical and syntax analysis, AST design with the Visitor pattern, symbol tables, type systems, intermediate representations, data-flow analysis, register allocation.
+`test/input_err_ts` and `test/input_err_type` hold programs with symbol-table and type errors. The compiler has to reject each of them with the right error code.
